@@ -1,47 +1,892 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Turismo Bogotá - Magical Experience</title>
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Turismo Bogotá – Tu guía oficial para descubrir la capital de Colombia: cultura, gastronomía, naturaleza y eventos." />
+  <title>Turismo Bogotá 🇨🇴</title>
+
+  <!-- Font Awesome (iconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Hoja de estilos propia -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <nav class="navbar glass">
-        <div class="nav-brand">✨ <span data-i18n="brand">Bogotá Mágica</span></div>
-        <ul class="nav-links">
-            <li><a href="#rutas" data-i18n="nav_rutas">Rutas</a></li>
-            <li><a href="#cultura" data-i18n="nav_cultura">Cultura</a></li>
-            <li><a href="#gastronomia" data-i18n="nav_gastronomia">Gastronomía</a></li>
-            <li><a href="#eventos" data-i18n="nav_eventos">Eventos</a></li>
-            <li><a href="#mapa" data-i18n="nav_mapa">Mapa</a></li>
-            <li><a href="#creditos" data-i18n="nav_creditos">Créditos</a></li>
-        </ul>
-        <div class="nav-controls">
-            <span class="contact">undeminio@gmail.com</span>
-            <button id="lang-toggle" class="btn-glass">EN</button>
-        </div>
-    </nav>
 
-    <main id="app-content">
-        <!-- Dynamic content goes here -->
-    </main>
+<!-- =====================================================
+     TOP BAR
+===================================================== -->
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__item">
+      <i class="fa fa-phone"></i>
+      <span data-i18n="topbar.phone">+57 (1) 327-4916</span>
+    </div>
+    <div class="topbar__item">
+      <i class="fa fa-clock"></i>
+      <span data-i18n="topbar.hours">Lun – Dom: 7:00 am – 9:00 pm</span>
+    </div>
+    <!-- Selector de idioma -->
+    <div class="topbar__item lang-selector">
+      <i class="fa fa-globe"></i>
+      <select class="lang-select" aria-label="Seleccionar idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </div>
+</div>
 
-    <a href="https://wa.me/573223710794" target="_blank" class="fab-whatsapp glass" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+<nav class="navbar" id="mainNavbar" role="navigation" aria-label="Navegación principal">
+  <div class="container navbar__inner">
+
+    <!-- Logo -->
+    <a href="#hero" class="navbar__logo" aria-label="Turismo Bogotá — inicio">
+      <div class="navbar__logo-icon">🇨🇴</div>
+      Turismo <span>Bogotá</span>
     </a>
 
-    <footer class="footer glass">
-        <p>proyecto bogota 2027</p>
-        <p>undeminio@gmail.com</p>
-    </footer>
+    <!-- Links de escritorio -->
+    <div class="navbar__links">
+      <a href="#routes-section"    data-i18n="nav.routes">Rutas</a>
+      <a href="#culture-section"   data-i18n="nav.culture">Cultura</a>
+      <a href="#gastro-section"    data-i18n="nav.gastronomy">Gastronomía</a>
+      <a href="#events-section"    data-i18n="nav.events">Eventos</a>
+      <a href="#map-section"       data-i18n="nav.location">Ubicación</a>
+      <a href="#contact-section"   data-i18n="nav.contact">Contacto</a>
+    </div>
 
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="app.js"></script>
+    <!-- Hamburger para móvil -->
+    <button class="navbar__hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Menú móvil desplegable -->
+  <div class="navbar__mobile" id="mobileNav">
+    <a href="#routes-section"  data-i18n="nav.routes">Rutas</a>
+    <a href="#culture-section" data-i18n="nav.culture">Cultura</a>
+    <a href="#gastro-section"  data-i18n="nav.gastronomy">Gastronomía</a>
+    <a href="#events-section"  data-i18n="nav.events">Eventos</a>
+    <a href="#map-section"     data-i18n="nav.location">Ubicación</a>
+    <a href="#contact-section" data-i18n="nav.contact">Contacto</a>
+    <!-- Selector de idioma en menú móvil -->
+    <div class="topbar__item lang-selector" style="padding: 8px 14px; margin-top: 4px;">
+      <i class="fa fa-globe" style="color: #ffd700;"></i>
+      <select class="lang-select" aria-label="Seleccionar idioma">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+  </div>
+</nav>
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+<section id="hero" class="hero" aria-label="Portada Turismo Bogotá">
+  <div class="hero__bg" role="img" aria-label="Vista panorámica de La Candelaria, Bogotá"></div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <span class="hero__badge" data-i18n="hero.badge">🇨🇴 Ciudad Capital de Colombia</span>
+    <h1 class="hero__title">
+      <span data-i18n="hero.title1">Descubre</span>&nbsp;<span data-i18n="hero.title2">Bogotá</span>
+    </h1>
+    <p class="hero__desc" data-i18n="hero.desc">
+      Una ciudad que combina historia colonial, arte urbano, gastronomía única y paisajes de montaña a 2.600 metros sobre el nivel del mar.
+    </p>
+    <div class="hero__btns">
+      <a href="#routes-section" class="btn-primary" data-i18n="hero.btn1">Explorar rutas</a>
+      <a href="#map-section"    class="btn-outline"  data-i18n="hero.btn2">Ver mapa</a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true">
+    <span data-i18n="hero.scroll">Descubre más</span>
+    <i class="fa fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- =====================================================
+     STATS BAR
+===================================================== -->
+<div class="stats" aria-label="Estadísticas de Bogotá">
+  <div class="container stats__grid">
+    <div class="stat">
+      <div class="stat__number" data-target="8000000" data-suffix="+">0</div>
+      <div class="stat__label">Habitantes</div>
+    </div>
+    <div class="stat">
+      <div class="stat__number" data-target="2600" data-suffix=" m">0</div>
+      <div class="stat__label">Sobre el nivel del mar</div>
+    </div>
+    <div class="stat">
+      <div class="stat__number" data-target="20" data-suffix=" museos">0</div>
+      <div class="stat__label">Museos de clase mundial</div>
+    </div>
+    <div class="stat">
+      <div class="stat__number" data-target="500" data-suffix="">0</div>
+      <div class="stat__label">Años de historia</div>
+    </div>
+    <div class="stat">
+      <div class="stat__number" data-target="3" data-suffix="M+">0</div>
+      <div class="stat__label">Turistas al año</div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     SECCIÓN 1: RUTAS TURÍSTICAS
+===================================================== -->
+<section id="routes-section" class="section section--white" aria-labelledby="routes-title">
+  <div class="container">
+    <h2 class="section-title" id="routes-title" data-i18n="sec.routes.title">Rutas Turísticas</h2>
+    <p class="section-subtitle" data-i18n="sec.routes.sub">Explora los destinos más emblemáticos de la capital colombiana</p>
+
+    <!-- Sub-categoría: Centro Histórico y La Candelaria -->
+    <div class="subcategory">
+      <div class="subcategory__header">
+        <div class="subcategory__icon"><i class="fa fa-landmark"></i></div>
+        <h3 class="subcategory__title" data-i18n="sub.histcenter">Centro Histórico y La Candelaria</h3>
+      </div>
+      <div class="cards-grid">
+
+        <!-- Tarjeta: Plaza de Bolívar -->
+        <article class="card" aria-label="Plaza de Bolívar">
+          <div class="card__img-wrap">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/6/64/Plaza_de_Bolivar%2C_Bogota%2C_Colombia_%285770632336%29.jpg"
+              alt="Plaza de Bolívar, Bogotá"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Patrimonio</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Plaza de Bolívar</h4>
+            <p class="card__desc">El corazón histórico de Bogotá, rodeado por la Catedral Primada, el Capitolio Nacional y el Palacio de Liévano. Punto de encuentro desde la fundación de la ciudad en 1538.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> La Candelaria, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Tarjeta: Chorro de Quevedo -->
+        <article class="card" aria-label="Chorro de Quevedo">
+          <div class="card__img-wrap">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Chorro_quevedo.jpg/960px-Chorro_quevedo.jpg"
+              alt="Chorro de Quevedo"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Histórico</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Chorro de Quevedo</h4>
+            <p class="card__desc">La plazoleta más antigua de Bogotá, considerada el lugar de fundación de la ciudad. Hoy es un vibrante centro artístico y cultural, lleno de cafés y artistas callejeros.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> La Candelaria, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Tarjeta: Museo del Oro -->
+        <article class="card" aria-label="Museo del Oro">
+          <div class="card__img-wrap">
+            <img
+              src="https://wp-content.miviaje.com/2019/07/museo-oro-bogota-768x512.jpg"
+              alt="Museo del Oro Bogotá"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Museo</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Museo del Oro</h4>
+            <p class="card__desc">Con más de 55.000 piezas de orfebrería precolombina, es uno de los museos de oro más importantes del mundo. Una ventana fascinante a las culturas indígenas de Colombia.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Centro, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+      </div><!-- /.cards-grid -->
+    </div><!-- /.subcategory -->
+
+    <!-- Sub-categoría: Cerros Orientales y Naturaleza -->
+    <div class="subcategory">
+      <div class="subcategory__header">
+        <div class="subcategory__icon"><i class="fa fa-mountain"></i></div>
+        <h3 class="subcategory__title" data-i18n="sub.nature">Cerros Orientales y Naturaleza</h3>
+      </div>
+      <div class="cards-grid">
+
+        <!-- Cerro de Monserrate -->
+        <article class="card" aria-label="Cerro de Monserrate">
+          <div class="card__img-wrap">
+            <img
+              src="https://radionacional-v3.s3.amazonaws.com/s3fs-public/styles/rnal_16_9_1280/public/node/article/field_image/MONSERRATE.jpg.webp"
+              alt="Cerro de Monserrate, Bogotá"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Naturaleza</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Cerro de Monserrate</h4>
+            <p class="card__desc">A 3.152 metros de altura, ofrece la vista más espectacular de Bogotá. Accesible en teleférico o funicular, alberga el Santuario del Señor Caído, lugar de peregrinación y turismo.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Cerros Orientales, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Jardín Botánico -->
+        <article class="card" aria-label="Jardín Botánico de Bogotá">
+          <div class="card__img-wrap">
+            <img
+              src="https://bogota.gov.co/sites/default/files/styles/1050px/public/2024-06/jardinbotanicotarifas.png"
+              alt="Jardín Botánico de Bogotá"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Naturaleza</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Jardín Botánico José Celestino Mutis</h4>
+            <p class="card__desc">Un oasis verde en la ciudad con más de 4.500 especies de flora colombiana. Ideal para relajarse, aprender sobre la biodiversidad y disfrutar de exposiciones botánicas.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Av. Calle 63, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Parque Nacional Enrique Olaya Herrera -->
+        <article class="card" aria-label="Parque Nacional Enrique Olaya Herrera">
+          <div class="card__img-wrap">
+            <img
+              src="https://bogota.gov.co/sites/default/files/styles/1050px/public/2024-09/parque-nacional-de-bogota_-patrimonio-natural-y-cultural-con-90-anos.png"
+              alt="Parque Nacional Enrique Olaya Herrera"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Parque</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Parque Nacional Enrique Olaya Herrera</h4>
+            <p class="card__desc">El parque urbano más grande e histórico de Bogotá, con más de 90 años de historia. Cuenta con canchas deportivas, piscinas, senderos y espacios culturales para toda la familia.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Chapinero, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+      </div><!-- /.cards-grid -->
+    </div><!-- /.subcategory -->
+
+  </div><!-- /.container -->
+</section>
+
+<!-- =====================================================
+     SECCIÓN 2: EXPERIENCIAS CULTURALES
+===================================================== -->
+<section id="culture-section" class="section section--alt" aria-labelledby="culture-title">
+  <div class="container">
+    <h2 class="section-title" id="culture-title" data-i18n="sec.culture.title">Experiencias Culturales</h2>
+    <p class="section-subtitle" data-i18n="sec.culture.sub">Arte, historia y tradiciones que dan vida a Bogotá</p>
+
+    <!-- Sub-categoría: Museos y Arte Urbano -->
+    <div class="subcategory">
+      <div class="subcategory__header">
+        <div class="subcategory__icon"><i class="fa fa-palette"></i></div>
+        <h3 class="subcategory__title" data-i18n="sub.museums">Museos y Arte Urbano</h3>
+      </div>
+      <div class="cards-grid">
+
+        <!-- Museo Botero -->
+        <article class="card" aria-label="Museo Botero">
+          <div class="card__img-wrap">
+            <img
+              src="https://radionacional-v3.s3.amazonaws.com/s3fs-public/styles/rnal_16_9_1280/public/senalradio/articulo-noticia/galeriaimagen/museo_botero_1.jpg.webp"
+              alt="Museo Botero Bogotá"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Museo</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Museo Botero</h4>
+            <p class="card__desc">Alberga la colección donada por el maestro Fernando Botero al pueblo colombiano: 123 obras propias y 85 de artistas internacionales como Picasso, Monet y Dalí. Entrada gratuita.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> La Candelaria, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Ruta de Graffiti -->
+        <article class="card" aria-label="Ruta de Graffiti">
+          <div class="card__img-wrap">
+            <img
+              src="https://bogota.gov.co/sites/default/files/styles/1050px/public/2023-06/maratondearteurbano_0.jpg"
+              alt="Ruta de Graffiti Bogotá"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Arte Urbano</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Ruta de Graffiti – Calle 26 y Carrera Séptima</h4>
+            <p class="card__desc">Bogotá es reconocida mundialmente por su arte urbano. Los murales de la Calle 26 narran la historia y cultura de la ciudad, convirtiéndola en una galería a cielo abierto.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Calle 26, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Quinta de Bolívar -->
+        <article class="card" aria-label="Quinta de Bolívar">
+          <div class="card__img-wrap">
+            <img
+              src="https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/quinta.jpg"
+              alt="Quinta de Bolívar"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Histórico</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Quinta de Bolívar</h4>
+            <p class="card__desc">Residencia colonial del Libertador Simón Bolívar durante sus estadías en Bogotá. Hoy es un museo nacional que preserva muebles, documentos y objetos personales del prócer.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Cerros Orientales, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Sub-categoría: Tradiciones y Espectáculos -->
+    <div class="subcategory">
+      <div class="subcategory__header">
+        <div class="subcategory__icon"><i class="fa fa-masks-theater"></i></div>
+        <h3 class="subcategory__title" data-i18n="sub.traditions">Tradiciones y Espectáculos</h3>
+      </div>
+      <div class="cards-grid">
+
+        <!-- Teatro Colón -->
+        <article class="card" aria-label="Teatro Colón de Bogotá">
+          <div class="card__img-wrap">
+            <img
+              src="https://bogota.gov.co/sites/default/files/styles/1050px/public/2019-03/archivo_instituto_distrital_de_turismo_12.jpg"
+              alt="Teatro Colón de Bogotá"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Teatro</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Teatro Colón de Bogotá</h4>
+            <p class="card__desc">El teatro más importante de Colombia, inaugurado en 1895. Su arquitectura italianizante y programación de ópera, ballet y teatro lo convierten en el corazón cultural de la capital.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> La Candelaria, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Ciclovía -->
+        <article class="card" aria-label="Ciclovía Dominical Bogotana">
+          <div class="card__img-wrap">
+            <img
+              src="https://bogota.gov.co/sites/default/files/styles/1050px/public/2019-03/archivo_instituto_distrital_de_turismo_12.jpg"
+              alt="Ciclovía Dominical Bogotana"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+              style="filter: hue-rotate(40deg) saturate(1.2);"
+            />
+            <span class="card__badge">Tradición</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Ciclovía Dominical Bogotana</h4>
+            <p class="card__desc">Cada domingo y festivo, más de 120 km de vías se cierran al tráfico vehicular para ciclistas, patinadores y peatones. Es la ciclovía más grande del mundo y un ícono bogotano.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Toda la ciudad</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- FILBO -->
+        <article class="card" aria-label="Feria Internacional del Libro FILBO">
+          <div class="card__img-wrap">
+            <img
+              src="https://visitbogota.co/sites/default/files/inline-images/FOTO%202%20%281%29.jpg"
+              alt="Feria Internacional del Libro FILBO Corferias"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Evento Anual</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Feria Internacional del Libro FILBO – Corferias</h4>
+            <p class="card__desc">La feria del libro más importante de América Latina, celebrada cada abril en Corferias. Reúne a más de 700 expositores de 50 países, con más de 500.000 visitantes por edición.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Corferias, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     SECCIÓN 3: GASTRONOMÍA
+===================================================== -->
+<section id="gastro-section" class="section section--white" aria-labelledby="gastro-title">
+  <div class="container">
+    <h2 class="section-title" id="gastro-title" data-i18n="sec.gastro.title">Gastronomía Bogotana</h2>
+    <p class="section-subtitle" data-i18n="sec.gastro.sub">Sabores que cuentan la historia y cultura de la ciudad</p>
+
+    <!-- Sub-categoría: Platos Típicos -->
+    <div class="subcategory">
+      <div class="subcategory__header">
+        <div class="subcategory__icon"><i class="fa fa-bowl-food"></i></div>
+        <h3 class="subcategory__title" data-i18n="sub.typical">Platos Típicos Tradicionales</h3>
+      </div>
+      <div class="cards-grid">
+
+        <!-- Ajiaco -->
+        <article class="card" aria-label="Ajiaco Santafereño">
+          <div class="card__img-wrap">
+            <img
+              src="https://cdn-italiani-media.italiani.it/site-bogota/sites/107/2021/01/Ajiaco-1000x600.jpg"
+              alt="Ajiaco Santafereño"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Plato Típico</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Ajiaco Santafereño</h4>
+            <p class="card__desc">La sopa más emblemática de Bogotá, preparada con tres tipos de papa, pollo, guascas y mazorca. Se sirve con crema de leche, alcaparras y aguacate. Un abrazo cálido en cada cucharada.</p>
+            <div class="card__meta"><i class="fa fa-utensils"></i> Gastronomía tradicional</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Chocolate santafereño -->
+        <article class="card" aria-label="Chocolate Santafereño con Almojábana y Queso">
+          <div class="card__img-wrap">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Chocolate_Especial.jpg/1920px-Chocolate_Especial.jpg"
+              alt="Chocolate Santafereño con Almojábana y Queso"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Desayuno</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Chocolate Santafereño con Almojábana y Queso</h4>
+            <p class="card__desc">El desayuno colonial por excelencia bogotano. Una taza de chocolate oscuro y espumoso acompañado de almojábanas recién horneadas y queso campesino. Tradición de las panaderías de Bogotá.</p>
+            <div class="card__meta"><i class="fa fa-utensils"></i> Desayuno colonial</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Fritanga -->
+        <article class="card" aria-label="Fritanga Picada Bogotana">
+          <div class="card__img-wrap">
+            <img
+              src="https://bogota.gov.co/sites/default/files/styles/1050px/public/eventos/2023-05/fritanga_0.jpg"
+              alt="Fritanga Picada Bogotana"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Plato Típico</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Fritanga Picada Bogotana</h4>
+            <p class="card__desc">Una bandeja festiva de carnes fritas: chicharrón, chorizos, morcilla, rellena, costilla y papa criolla. El plato de celebración bogotano por excelencia, ideal para compartir en familia.</p>
+            <div class="card__meta"><i class="fa fa-utensils"></i> Plato para compartir</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Sub-categoría: Dulces y Postres -->
+    <div class="subcategory">
+      <div class="subcategory__header">
+        <div class="subcategory__icon"><i class="fa fa-cookie-bite"></i></div>
+        <h3 class="subcategory__title" data-i18n="sub.sweets">Dulces y Postres Coloniales</h3>
+      </div>
+      <div class="cards-grid">
+
+        <!-- Obleas -->
+        <article class="card" aria-label="Obleas Tradicionales de Usaquén">
+          <div class="card__img-wrap">
+            <img
+              src="https://d2yoo3qu6vrk5d.cloudfront.net/pulzo-lite/images-resized/PP3479525A-h-o.webp"
+              alt="Obleas Tradicionales de Usaquén"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Dulce</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Obleas Tradicionales de Usaquén</h4>
+            <p class="card__desc">Delgadas galletas de harina rellenas de arequipe, mermelada, nata y coco. Un dulce callejero bogotano que se vende en los mercados de las pulgas de Usaquén cada domingo.</p>
+            <div class="card__meta"><i class="fa fa-utensils"></i> Dulce callejero</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Merengón -->
+        <article class="card" aria-label="Merengón de Fresa y Guanábana">
+          <div class="card__img-wrap">
+            <img
+              src="https://www.recetasnestle.com.co/sites/default/files/styles/recipe_detail_mobile/public/srh_recipes/2b6358d0ce962d1ef68cba4ebcd1308b.webp"
+              alt="Merengón de Fresa y Guanábana"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Postre</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Merengón de Fresa y Guanábana</h4>
+            <p class="card__desc">Un postre colombiano de capas de merengue crujiente, crema chantilly, frutas frescas y helado. El merengón de fresa con guanábana es el favorito de Bogotá en tardes de parque.</p>
+            <div class="card__meta"><i class="fa fa-utensils"></i> Postre colombiano</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Postre de Natas -->
+        <article class="card" aria-label="Postre de Natas">
+          <div class="card__img-wrap">
+            <img
+              src="https://cdn.colombia.com/gastronomia/2011/07/25/postre-de-natas-1461-0.webp"
+              alt="Postre de Natas Colonial"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Colonial</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Postre de Natas</h4>
+            <p class="card__desc">Uno de los postres más antiguos de la tradición bogotana, elaborado con natas de leche, azúcar, canela y clavo. Una receta colonial que se mantiene viva en las panaderías tradicionales.</p>
+            <div class="card__meta"><i class="fa fa-utensils"></i> Receta colonial</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     SECCIÓN 4: EVENTOS Y COMUNIDAD
+===================================================== -->
+<section id="events-section" class="section section--alt" aria-labelledby="events-title">
+  <div class="container">
+    <h2 class="section-title" id="events-title" data-i18n="sec.events.title">Eventos y Comunidad</h2>
+    <p class="section-subtitle" data-i18n="sec.events.sub">Festivales, mercados y espacios que unen a los bogotanos</p>
+
+    <!-- Sub-categoría: Mercados y Ferias -->
+    <div class="subcategory">
+      <div class="subcategory__header">
+        <div class="subcategory__icon"><i class="fa fa-store"></i></div>
+        <h3 class="subcategory__title" data-i18n="sub.markets">Mercados y Ferias Locales</h3>
+      </div>
+      <div class="cards-grid">
+
+        <!-- Mercado Pulgas Usaquén -->
+        <article class="card" aria-label="Mercado de Pulgas de Usaquén">
+          <div class="card__img-wrap">
+            <img
+              src="https://bogota.gov.co/sites/default/files/styles/1050px/public/2022-04/mercado-de-usaquen.jpg"
+              alt="Mercado de Pulgas de Usaquén"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Mercado</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Mercado de Pulgas de Usaquén</h4>
+            <p class="card__desc">Cada domingo, el histórico barrio de Usaquén se convierte en un vibrante mercado artesanal y de antigüedades. Artesanías, ropa vintage, comida callejera y música en vivo.</p>
+            <div class="card__meta"><i class="fa fa-calendar"></i> Cada domingo</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Mercado San Alejo -->
+        <article class="card" aria-label="Mercado de las Pulgas de San Alejo">
+          <div class="card__img-wrap">
+            <img
+              src="https://ak-d.tripcdn.com/images/0102o12000sa9m7ju58E6_W_750_0_R5_Q50.webp"
+              alt="Mercado de las Pulgas de San Alejo"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Antigüedades</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Mercado de las Pulgas de San Alejo</h4>
+            <p class="card__desc">El mercado de pulgas más tradicional de Bogotá, en la Carrera 7 con Calle 24. Antiques, libros de segunda mano, ropa retro y curiosidades locales en un ambiente único.</p>
+            <div class="card__meta"><i class="fa fa-calendar"></i> Domingos y festivos</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Festivales al Parque -->
+        <article class="card" aria-label="Festivales al Parque">
+          <div class="card__img-wrap">
+            <img
+              src="https://www.culturarecreacionydeporte.gov.co/sites/default/files/styles/1300/public/noticias/imagen/2024-10/rap_prensa_nueva_cinemateca_idartes_juan_santacruz_11_1_0.jpeg"
+              alt="Festivales al Parque Bogotá"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Festival</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Festivales al Parque</h4>
+            <p class="card__desc">Los festivales musicales gratuitos más grandes de América Latina: Rock al Parque, Jazz al Parque, Hip Hop al Parque y Colombia al Parque. Cada año reúnen a cientos de miles de asistentes.</p>
+            <div class="card__meta"><i class="fa fa-calendar"></i> Eventos anuales gratuitos</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Sub-categoría: Espacios Comunitarios -->
+    <div class="subcategory">
+      <div class="subcategory__header">
+        <div class="subcategory__icon"><i class="fa fa-people-group"></i></div>
+        <h3 class="subcategory__title" data-i18n="sub.community">Espacios Comunitarios y Recreativos</h3>
+      </div>
+      <div class="cards-grid">
+
+        <!-- Parque Simón Bolívar -->
+        <article class="card" aria-label="Parque Simón Bolívar">
+          <div class="card__img-wrap">
+            <img
+              src="https://d2yoo3qu6vrk5d.cloudfront.net/pulzo-lite/images-resized/PP4414693-h-o.webp"
+              alt="Parque Simón Bolívar Bogotá"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Parque</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Parque Simón Bolívar</h4>
+            <p class="card__desc">El pulmón verde de Bogotá y uno de los parques urbanos más grandes del mundo. Con 113 hectáreas, alberga un lago, senderos, canchas deportivas y el famoso Concierto de Año Nuevo.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Teusaquillo, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Parque Tercer Milenio -->
+        <article class="card" aria-label="Parque Tercer Milenio">
+          <div class="card__img-wrap">
+            <img
+              src="https://bogota.gov.co/sites/default/files/styles/1050px/public/2019-10/parque-tercer-milenio.jpg"
+              alt="Parque Tercer Milenio zona rollers y skaters"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Deportes</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Parque Tercer Milenio – Zona Rollers y Skaters</h4>
+            <p class="card__desc">Un moderno parque urbano de renovación social en el centro de Bogotá. Su zona de rollers y skaters es epicentro de la cultura urbana joven, con rampas y pistas de alta calidad.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Santa Inés, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <!-- Plazoleta de la Hoja -->
+        <article class="card" aria-label="Plazoleta de la Hoja">
+          <div class="card__img-wrap">
+            <img
+              src="https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/URBANIZACIUON%20PLAZA%20DE%20LA%20HOJA.jpg"
+              alt="Plazoleta de la Hoja Espacios Urbanos"
+              loading="lazy"
+              onerror="this.src='https://bogota.gov.co/sites/default/files/styles/1050px/public/field/image/La-Candelaria.png'"
+            />
+            <span class="card__badge">Espacio Urbano</span>
+          </div>
+          <div class="card__body">
+            <h4 class="card__title">Plazoleta de la Hoja – Espacios Urbanos</h4>
+            <p class="card__desc">Una innovadora intervención urbana con arquitectura de hoja de metal que transformó un espacio deteriorado en un referente de diseño contemporáneo y convivencia ciudadana en Bogotá.</p>
+            <div class="card__meta"><i class="fa fa-map-marker-alt"></i> Los Mártires, Bogotá</div>
+            <a href="#" class="btn-ver-mas" data-i18n="btn.seemore">Ver más <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =====================================================
+     SECCIÓN MAPA / UBICACIÓN
+===================================================== -->
+<section id="map-section" aria-labelledby="map-title">
+  <div class="container">
+    <h2 class="section-title" id="map-title" style="color:#fff;" data-i18n="sec.map.title">¿Dónde encontrarnos?</h2>
+    <p class="section-subtitle" style="color:rgba(255,255,255,.65);" data-i18n="sec.map.sub">Bogotá, capital de Colombia</p>
+
+    <div class="map-card">
+      <span class="map-card__icon" role="img" aria-label="Pin de ubicación">📍</span>
+      <h3 class="map-card__title" data-i18n="map.title">Bogotá, Colombia</h3>
+      <p class="map-card__desc" data-i18n="map.desc">
+        Capital de Colombia, ubicada en el centro del país en la Sabana de Bogotá a 2.600 m sobre el nivel del mar.
+      </p>
+      <p class="map-card__coords" data-i18n="map.coords">
+        📍 Latitud: 4.7109° N &nbsp;|&nbsp; Longitud: 74.0721° W
+      </p>
+      <a
+        href="https://maps.google.com/?q=Bogota,+Colombia"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-google-maps"
+        aria-label="Abrir Bogotá en Google Maps"
+      >
+        <i class="fab fa-google" aria-hidden="true"></i>
+        <span data-i18n="map.btn">Abrir Ubicación en Google Maps</span>
+      </a>
+      <div class="map-card__features">
+        <span class="map-feat" data-i18n="map.feat1">🏔️ 2.600 m s.n.m.</span>
+        <span class="map-feat" data-i18n="map.feat2">🌡️ Temperatura: 7°C – 19°C</span>
+        <span class="map-feat" data-i18n="map.feat3">🏙️ +8 millones de habitantes</span>
+        <span class="map-feat" data-i18n="map.feat4">✈️ Aeropuerto El Dorado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     FOOTER / CONTACTO
+===================================================== -->
+<footer id="contact-section" class="contact-section" aria-label="Pie de página y contacto">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Columna: Marca + Contacto -->
+      <div>
+        <div class="contact-brand__logo">🇨🇴 <span data-i18n="foot.brand">Turismo Bogotá</span></div>
+        <p class="contact-brand__desc" data-i18n="foot.desc">
+          Tu guía oficial para descubrir lo mejor de la capital de Colombia. Cultura, gastronomía, naturaleza y mucho más.
+        </p>
+
+        <!-- CORREO en footer (corrección académica Natalia de Dios) -->
+        <div class="contact-info-item">
+          <i class="fa fa-envelope"></i>
+          <a href="mailto:turismobo@gmail.com" data-i18n="contact.email">turismobo@gmail.com</a>
+        </div>
+        <div class="contact-info-item">
+          <i class="fa fa-phone"></i>
+          <a href="tel:+5713274916" data-i18n="contact.phone">+57 (1) 327-4916</a>
+        </div>
+        <div class="contact-info-item">
+          <i class="fa fa-map-marker-alt"></i>
+          <span data-i18n="contact.address">Carrera 8 #10-65, La Candelaria, Bogotá D.C.</span>
+        </div>
+        <div class="contact-info-item">
+          <i class="fa fa-clock"></i>
+          <span data-i18n="contact.hours">Lun – Dom: 7:00 am – 9:00 pm</span>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="socials" aria-label="Redes sociales">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <!-- Columna: Navegación -->
+      <div>
+        <h4 class="footer-col__title" data-i18n="foot.links.title">Navegación</h4>
+        <nav class="footer-links" aria-label="Navegación de pie de página">
+          <a href="#routes-section"  data-i18n="nav.routes">Rutas</a>
+          <a href="#culture-section" data-i18n="nav.culture">Cultura</a>
+          <a href="#gastro-section"  data-i18n="nav.gastronomy">Gastronomía</a>
+          <a href="#events-section"  data-i18n="nav.events">Eventos</a>
+          <a href="#map-section"     data-i18n="nav.location">Ubicación</a>
+        </nav>
+      </div>
+
+      <!-- Columna: Síguenos -->
+      <div>
+        <h4 class="footer-col__title" data-i18n="foot.social.title">Síguenos</h4>
+        <nav class="footer-links" aria-label="Perfiles en redes sociales">
+          <a href="#"><i class="fab fa-facebook-f" style="width:16px;"></i> Facebook</a>
+          <a href="#"><i class="fab fa-instagram" style="width:16px;"></i> Instagram</a>
+          <a href="#"><i class="fab fa-youtube" style="width:16px;"></i> YouTube</a>
+          <a href="#"><i class="fab fa-tiktok" style="width:16px;"></i> TikTok</a>
+          <a href="#"><i class="fab fa-x-twitter" style="width:16px;"></i> Twitter / X</a>
+        </nav>
+      </div>
+
+    </div><!-- /.contact-grid -->
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom">
+      <p>
+        <span data-i18n="foot.rights">© 2024 Turismo Bogotá — Todos los derechos reservados. Hecho con</span>
+        <span style="color:#e74c3c;"> ♥</span> en Bogotá, Colombia
+      </p>
+      <p>
+        <a href="https://maps.google.com/?q=Bogota,+Colombia" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,.4); transition: color .3s;">
+          <i class="fab fa-google"></i> Ver en Google Maps
+        </a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- =====================================================
+     MODAL DE DETALLE
+===================================================== -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal">
+    <div class="modal__header">
+      <img id="modalImg" src="" alt="" />
+      <button class="modal__close" id="modalClose" aria-label="Cerrar ventana">✕</button>
+    </div>
+    <div class="modal__body">
+      <h3 class="modal__title" id="modalTitle"></h3>
+      <p class="modal__desc" id="modalDesc"></p>
+      <div class="modal__tags" id="modalTags"></div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     BOTÓN FLOTANTE WHATSAPP
+===================================================== -->
+<a
+  href="https://wa.me/571327491"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="whatsapp-float"
+  aria-label="Contactar por WhatsApp"
+>
+  <span class="whatsapp-float__tooltip" data-i18n="wa.tooltip">¡Escríbenos!</span>
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- =====================================================
+     BOTÓN SCROLL AL INICIO
+===================================================== -->
+<button id="scrollTopBtn" aria-label="Volver al inicio de la página">
+  <i class="fa fa-chevron-up"></i>
+</button>
+
+<!-- Script -->
+<script src="script.js"></script>
 </body>
 </html>
