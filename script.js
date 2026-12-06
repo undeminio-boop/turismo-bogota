@@ -294,9 +294,15 @@ function initReveal() {
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.style.opacity  = "1";
-        entry.target.style.transform = "translateY(0)";
-        observer.unobserve(entry.target);
+        const el = entry.target;
+        el.style.opacity   = "1";
+        el.style.transform = "translateY(0)";
+        setTimeout(() => {
+          el.style.opacity    = "";
+          el.style.transform  = "";
+          el.style.transition = "";
+        }, 550);
+        observer.unobserve(el);
       }
     });
   }, { threshold: 0.08 });

@@ -383,7 +383,7 @@ function renderContent() {
 function createCard(exp) {
     return `
         <div class="card glass">
-            <img src="${exp.img}" alt="${exp.title}" class="card-img">
+            <img src="${exp.img}" alt="${exp.title}" class="card-img" loading="lazy">
             <div class="card-content">
                 <h4 class="card-title">${exp.title}</h4>
                 <p class="card-text">${exp.desc}</p>
